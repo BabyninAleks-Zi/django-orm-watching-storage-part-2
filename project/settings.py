@@ -3,30 +3,30 @@ from environs import Env
 env = Env()
 env.read_env()
 
-DEBUG = env.bool('DEBUG', True)
+DEBUG = env.bool('DEBUG', False)
 
-engine_db = env.str('ENGINE_DB')
+db_engine = env.str('DB_ENGINE')
 
-host_db = env.str('HOST_DB')
+db_host = env.str('DB_HOST')
 
-port_db = env.str('PORT_DB')
+db_port = env.str('DB_PORT')
 
-name_db = env.str('NAME_DB')
+db_name = env.str('DB_NAME')
 
-user_db = env.str('USER_DB')
+db_user = env.str('DB_USER')
 
-password_db = env.str('PASSWORD_DB')
+db_password = env.str('DB_PASSWORD')
 
-SECRET_KEY = env.str('SECRET_KEY_DB')
+SECRET_KEY = env.str('DB_SECRET_KEY')
 
 DATABASES = {
     'default': {
-        'ENGINE': engine_db,
-        'HOST': host_db,
-        'PORT': port_db,
-        'NAME': name_db,
-        'USER': user_db,
-        'PASSWORD': password_db,
+        'ENGINE': db_engine,
+        'HOST': db_host,
+        'PORT': db_port,
+        'NAME': db_name,
+        'USER': db_user,
+        'PASSWORD': db_password,
     }
 }
 
@@ -34,7 +34,7 @@ INSTALLED_APPS = ['datacenter']
 
 ROOT_URLCONF = 'project.urls'
 
-ALLOWED_HOSTS = ['*']
+ALLOWED_HOSTS = env.list('ALLOWED_HOSTS')
 
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
